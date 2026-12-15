@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How SkyCtl works: a session in five steps</title>
-<meta name="description" content="Set up, point at the Sun, let SkyCtl keep it centred, record, then stack and share. A session with SkyCtl in five pictures.">
+<meta name="description" content="Set up, point, let SkyCtl hold the target, record, then stack and share. A session with SkyCtl in five pictures, and what runs on the box.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E0C0B">
 <link rel="canonical" href="https://skyctl.space/how-it-works/">
@@ -15,24 +15,24 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SkyCtl">
 <meta property="og:title" content="How SkyCtl works: a session in five steps">
-<meta property="og:description" content="Set up, point at the Sun, let SkyCtl keep it centred, record, then stack and share. A session with SkyCtl in five pictures.">
+<meta property="og:description" content="Set up, point, let SkyCtl hold the target, record, then stack and share. A session with SkyCtl in five pictures, and what runs on the box.">
 <meta property="og:url" content="https://skyctl.space/how-it-works/">
 <meta property="og:image" content="https://skyctl.space/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SkyCtl: run your telescope from your phone. Next to a close view of the Sun in hydrogen-alpha.">
+<meta property="og:image:alt" content="SkyCtl: automate your astrophotography. Open source; run it from a phone, script it, or let an AI help. Next to a close view of the Sun in hydrogen-alpha.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How SkyCtl works: a session in five steps">
-<meta name="twitter:description" content="Set up, point at the Sun, let SkyCtl keep it centred, record, then stack and share. A session with SkyCtl in five pictures.">
+<meta name="twitter:description" content="Set up, point, let SkyCtl hold the target, record, then stack and share. A session with SkyCtl in five pictures, and what runs on the box.">
 <meta name="twitter:image" content="https://skyctl.space/og-image.jpg">
 <link rel="stylesheet" href="/site.css">
 
 </head>
 <body class="t-dark">
 <a class="skip" href="#main">Skip to the content</a>
-<header class="hd"><div class="w"><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="28" height="28" alt=""><span>SkyCtl</span></a><nav class="modes" aria-label="Modes"><a class="chip" href="/solar/">Sun</a><a class="chip" href="/moon/">Moon</a><a class="chip" href="/planetary/">Planets</a><a class="chip" href="/deep-sky/">Deep sky<small>soon</small></a></nav><nav class="main-nav" aria-label="Main"><a href="/how-it-works/" aria-current="page">How it works</a><a href="/hardware/">What you need</a><a class="btn sm" href="/install/">Install</a></nav><a class="btn inst" href="/install/">Install</a></div></header>
+<header class="hd"><div class="w"><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="28" height="28" alt=""><span>SkyCtl</span></a><nav class="modes" aria-label="Modes"><a class="chip" href="/solar/">Sun</a><a class="chip" href="/moon/">Moon</a><a class="chip" href="/planetary/">Planets</a><a class="chip" href="/deep-sky/">Deep sky<small>soon</small></a></nav><nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/tinkerers/">For tinkerers</a></nav><a class="btn inst" href="/install/">Install</a></div></header>
 <main id="main">
-<section class="sec"><div class="w"><h1>A session, start to finish</h1><p class="lead" style="margin-top:20px">Five steps from a telescope on the lawn to a picture on your phone. This is the Sun. The Moon and the planets go the same way.</p>
+<section class="sec"><div class="w"><h1>A session in five steps</h1><p class="lead" style="margin-top:20px">From a telescope on the lawn to a picture on your phone. This one is the Sun. The Moon and the planets go the same way.</p>
 <ol class="story">
 <li><span class="art"><svg class="il" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><g transform="translate(120 96) scale(1)">
 <path d="M0 28L-34 84M0 28V86M0 28L34 84"/>
@@ -47,7 +47,7 @@
 <rect class="f" x="-36" y="-76" width="72" height="152" rx="13"/>
 <rect class="k" x="-29" y="-64" width="58" height="92" rx="4"/>
 <circle class="s" cx="0" cy="-18" r="19"/><circle class="a d" cx="0" cy="-18" r="26"/><circle class="af" cx="0" cy="52" r="9"/><path d="M-26 52H-16M16 52H26"/>
-</g><path class="a d" d="M248 140C256 128 262 118 266 108"/></svg></span><div><h2>Set up</h2><p>Strap the small computer to the tripod and plug in the camera and the mount. Then open SkyCtl on your phone.</p></div></li>
+</g><path class="a d" d="M248 140C256 128 262 118 266 108"/></svg></span><div><h2>Set up</h2><p>Strap the small computer to the tripod and plug in the camera and the mount. Then open SkyCtl on your phone.</p><p class="easy">Press <a class="lk" href="/features/#find-my-mount">Find my mount</a> and SkyCtl names the mount that answered.</p></div></li>
 <li><span class="art"><svg class="il" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><circle class="s" cx="50" cy="40" r="18"/><g transform="translate(150 104) scale(1)">
 <path d="M0 28L-34 84M0 28V86M0 28L34 84"/>
 <path d="M0 12L28 40"/><circle class="f" cx="30" cy="42" r="7"/>
@@ -57,13 +57,13 @@
 <rect class="f" x="-36" y="-76" width="72" height="152" rx="13"/>
 <rect class="k" x="-29" y="-64" width="58" height="62" rx="4"/>
 <circle class="s" cx="0" cy="-33" r="15"/><rect class="af" x="-26" y="10" width="52" height="20" rx="6"/><path d="M-26 44H26M-26 56H8"/>
-</g></svg></span><div><h2>Point at the Sun</h2><p>Tap Go to Sun. The mount turns to it and the live picture appears on your phone.</p></div></li>
+</g></svg></span><div><h2>Point at the Sun</h2><p>Tap Go to Sun. The mount turns to it and the live picture appears on your phone.</p><p class="easy">SkyCtl <a class="lk" href="/features/#a-pointing-offset-learned-by-daylight">learns where your mount really points</a>, so the next Go to lands closer.</p></div></li>
 <li><span class="art"><svg class="il" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><rect class="k" x="40" y="24" width="240" height="172" rx="10"/>
 <circle class="s" cx="160" cy="110" r="54"/><circle class="a d" cx="160" cy="110" r="66"/>
-<path class="a" d="M160 30V52M160 168V190M52 110H74M246 110H268"/><path class="f" transform="translate(236 70) scale(1.25)" d="M-28 14a13 13 0 0 1 2-26a17 17 0 0 1 32-6a13 13 0 0 1 22 10a11 11 0 0 1-2 22Z"/></svg></span><div><h2>It keeps tracking</h2><p>SkyCtl holds the Sun in the middle of the picture. If a cloud drifts past, it waits and picks up again.</p></div></li>
+<path class="a" d="M160 30V52M160 168V190M52 110H74M246 110H268"/><path class="f" transform="translate(236 70) scale(1.25)" d="M-28 14a13 13 0 0 1 2-26a17 17 0 0 1 32-6a13 13 0 0 1 22 10a11 11 0 0 1-2 22Z"/></svg></span><div><h2>It keeps tracking</h2><p>SkyCtl holds the Sun where you framed it. If a cloud drifts past, it waits and picks up again.</p><p class="easy"><a class="lk" href="/features/#the-disc-is-the-guide-star">The Sun itself is the guide star</a>: no guide scope, no second camera.</p></div></li>
 <li><span class="art"><svg class="il" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><g><rect class="f" x="52" y="34" width="150" height="104" rx="8"/><rect class="f" x="66" y="48" width="150" height="104" rx="8"/><rect class="k" x="80" y="62" width="150" height="104" rx="8"/>
 <circle class="s" cx="155" cy="114" r="30"/><circle class="af" cx="98" cy="80" r="6"/></g>
-<path class="a" d="M244 114H270M262 106l8 8-8 8"/><rect class="f" x="278" y="88" width="30" height="52" rx="6"/><path d="M286 100H300M286 110H300"/></svg></span><div><h2>Record</h2><p>Press Start. Take one video, or a short burst every few minutes for a whole afternoon.</p></div></li>
+<path class="a" d="M244 114H270M262 106l8 8-8 8"/><rect class="f" x="278" y="88" width="30" height="52" rx="6"/><path d="M286 100H300M286 110H300"/></svg></span><div><h2>Record</h2><p>Press Start. Take one video, or a short burst every few minutes for a whole afternoon.</p><p class="easy">A day of bursts <a class="lk" href="/features/#a-sequence-that-carries-on-by-itself">carries on by itself</a> after a camera drop or a restart.</p></div></li>
 <li><span class="art"><svg class="il" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><g><rect class="f" x="18" y="52" width="78" height="62" rx="6"/><rect class="f" x="28" y="64" width="78" height="62" rx="6"/><rect class="f" x="38" y="76" width="78" height="62" rx="6"/><circle class="s" cx="77" cy="107" r="17"/></g>
 <path class="a" d="M128 108H152M144 100l8 8-8 8"/>
 <rect class="k" x="164" y="50" width="96" height="116" rx="8"/><path class="s" d="M164 158V96A84 84 0 0 1 246 158Z"/><path class="a" d="M214 86c8-12 20-12 22-2M196 76c2-8 9-9 11-3"/>
@@ -71,18 +71,35 @@
 <rect class="f" x="-36" y="-76" width="72" height="152" rx="13"/>
 <rect class="k" x="-29" y="-64" width="58" height="92" rx="4"/>
 <path class="s" d="M-29 28V-8A44 44 0 0 1 22 28Z"/><path class="a" d="M0 44v20M-8 56l8 9 8-9"/>
-</g></svg></span><div><h2>Stack and share</h2><p>SkyCtl stacks the sharpest frames into one picture. Download it to your phone, or take the raw video home.</p></div></li>
+</g></svg></span><div><h2>Stack and share</h2><p>SkyCtl stacks the sharpest frames into one picture. Download it to your phone, or take the raw video home.</p><p class="easy">Every stack is <a class="lk" href="/features/#stacks-graded-against-their-folder">graded against the others of the day</a>, so the soft ones are found for you.</p></div></li>
 </ol>
-<p class="more">Want every screen and setting? <a class="lk" href="https://skyctl.space/skyctl/manual/guide/getting-started/">The manual walks through a first session</a>.</p></div></section>
+<p class="more">Want every screen and setting? <a class="lk" href="https://skyctl.space/skyctl/manual/guide/walkthrough/">The manual’s walkthrough</a> has them.</p></div></section>
+<section class="sec band" id="inside"><div class="w"><div class="split"><div><h2>What runs on the box</h2>
+<p class="body">Two programs run on the small computer. The recorder has one engine that owns the camera and the mount, and it puts every frame into a ring in memory. The stacker is a separate, low-priority program that reads the same ring.</p>
+<p class="body">Your phone only shows and asks. The box never depends on it: lose the Wi-Fi and the recording goes on.</p>
+<div class="actions" style="margin-top:24px"><a class="btn" href="/tinkerers/">For tinkerers</a></div></div>
+<div class="art pad"><svg class="il arch" viewBox="0 0 480 300" role="img" aria-label="Drawing: the camera and the mount connect to the engine. The engine fills a ring of frames in memory. The drive and the stacker both read that ring. The phone talks to the engine over Wi-Fi.">
+<rect class="f" x="14" y="40" width="100" height="46" rx="8"/><text class="t" x="64" y="68" text-anchor="middle">Camera</text>
+<rect class="f" x="14" y="136" width="100" height="46" rx="8"/><text class="t" x="64" y="164" text-anchor="middle">Mount</text>
+<rect class="f a" x="160" y="52" width="124" height="118" rx="12"/><text class="t" x="222" y="106" text-anchor="middle">Engine</text><text class="t s2" x="222" y="128" text-anchor="middle">owns both</text>
+<path d="M114 63H160M152 56l8 7-8 7"/><path d="M114 159H160M152 152l8 7-8 7M122 152l-8 7 8 7"/>
+<circle class="d" cx="358" cy="111" r="34"/><circle cx="358" cy="111" r="20"/><text class="t" x="358" y="116" text-anchor="middle">ring</text>
+<path d="M284 111H322M314 104l8 7-8 7"/>
+<rect class="f" x="412" y="30" width="56" height="44" rx="8"/><text class="t" x="440" y="57" text-anchor="middle">Drive</text>
+<rect class="f" x="396" y="176" width="72" height="44" rx="8"/><text class="t" x="432" y="203" text-anchor="middle">Stacker</text>
+<path d="M380 84L410 62M398 62h12v12"/><path d="M380 138L404 172M392 170l12 2 2-12"/>
+<rect class="f" x="198" y="214" width="48" height="78" rx="9"/><path d="M212 280H232"/><text class="t" x="256" y="258" text-anchor="start">Phone</text>
+<path class="a d" d="M222 170V214"/></svg></div></div></div></section>
 <section class="sec cta"><div class="w"><h2>Your turn.</h2><p>Check <a class="lk" href="/hardware/">what you need</a>, then install. No telescope set up today? SkyCtl comes with a practice Sun, so you can try every button indoors first.</p><div class="actions"><a class="btn" href="/install/">Install SkyCtl</a><a class="ghost" href="https://skyctl.space/skyctl/manual/">Read the manual</a></div></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="fgrid">
-<div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Run your telescope from your phone.</p></div>
+<div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Open-source automation for astrophotography.</p></div>
 <nav aria-label="Modes (footer)"><h2>Modes</h2><ul><li><a href="/solar/">Sun</a></li><li><a href="/moon/">Moon</a></li><li><a href="/planetary/">Planets</a></li><li><a href="/deep-sky/">Deep sky (coming)</a></li></ul></nav>
-<nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.space/skyctl/manual/">The manual</a></li></ul></nav>
-<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues">Report a problem</a></li><li><a href="/404.html">Moving from RustFlare</a></li></ul></nav></div>
+<nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.space/skyctl/manual/">The manual</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="/tinkerers/">For tinkerers</a></li><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues">Report a problem</a></li><li><a href="/404.html">Moving from RustFlare</a></li></ul></nav></div>
 <div class="fine">
 <p>SkyCtl is free, open-source software under the <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/LICENSE">MIT licence</a>.</p>
+<p>Some features have so far run only on the simulators that come with SkyCtl; <a class="lk" href="https://skyctl.space/skyctl/manual/project/hardware-checklist/">the manual’s checklist</a> says what has been tried on real equipment.</p>
 <p>It ships with camera libraries from ZWO, Player One, ToupTek (libtoupcam, © ToupTek) and QHY (libqhyccd, © QHYCCD), and builds on ideas and code from Vidoxide. The <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/NOTICE.md">notices</a> have the details. Product names belong to their makers, who do not endorse SkyCtl. The fonts on this site are used under the <a class="lk" href="/fonts/OFL.txt">SIL Open Font Licence</a>.</p>
 <p>The app speaks English, Spanish and French. The Spanish and French are machine translations, and <a class="lk" href="https://github.com/skyctl-space/skyctl/issues">corrections are welcome</a>. This site and the manual are in English.</p></div>
 </div></footer>

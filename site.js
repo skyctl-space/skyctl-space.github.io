@@ -1,4 +1,4 @@
-/* Two small enhancements, no libraries: copy buttons on command blocks, and the Raspberry Pi / Linux tabs. */
+/* Three small enhancements, no libraries: copy buttons on command blocks, the group chips of the feature list, and the Raspberry Pi / Linux tabs. */
 (function () {
   document.querySelectorAll('pre.cmd').forEach(function (pre) {
     if (!navigator.clipboard) return;
@@ -13,6 +13,18 @@
     });
     pre.classList.add('has-cp'); pre.appendChild(b);
   });
+  // The feature list: a group chip shows that group alone, "Everything" shows all. Without this script the chips are jump links.
+  var chips = document.querySelectorAll('[data-only]');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      var g = c.getAttribute('data-only');
+      document.querySelectorAll('[data-group]').forEach(function (s) { s.hidden = !!g && s.getAttribute('data-group') !== g; });
+      document.querySelectorAll('#apart,#coming').forEach(function (s) { s.hidden = !!g; });
+      chips.forEach(function (o) { if (o === c) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
+    });
+  });
+  if (chips.length && /^#(?!g-|apart|coming)./.test(location.hash)) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   var tabs = document.querySelectorAll('[data-tab]');
   if (!tabs.length) return;
   function show(name) {

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyCtl for tinkerers: the API, the MCP server and the architecture</title>
+<meta name="description" content="SkyCtl is MIT licensed, documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="canonical" href="https://skyctl.space/tinkerers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkyCtl">
+<meta property="og:title" content="SkyCtl for tinkerers: the API, the MCP server and the architecture">
+<meta property="og:description" content="SkyCtl is MIT licensed, documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
+<meta property="og:url" content="https://skyctl.space/tinkerers/">
+<meta property="og:image" content="https://skyctl.space/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SkyCtl: automate your astrophotography. Open source; run it from a phone, script it, or let an AI help. Next to a close view of the Sun in hydrogen-alpha.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SkyCtl for tinkerers: the API, the MCP server and the architecture">
+<meta name="twitter:description" content="SkyCtl is MIT licensed, documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
+<meta name="twitter:image" content="https://skyctl.space/og-image.jpg">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body class="t-dark">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w"><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="28" height="28" alt=""><span>SkyCtl</span></a><nav class="modes" aria-label="Modes"><a class="chip" href="/solar/">Sun</a><a class="chip" href="/moon/">Moon</a><a class="chip" href="/planetary/">Planets</a><a class="chip" href="/deep-sky/">Deep sky<small>soon</small></a></nav><nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/tinkerers/" aria-current="page">For tinkerers</a></nav><a class="btn inst" href="/install/">Install</a></div></header>
+<main id="main">
+<section class="sec"><div class="w"><h1>For people who open the bonnet</h1><p class="lead" style="margin-top:20px">SkyCtl is open, documented and scriptable, and you can run all of it without a telescope. MIT licensed. Rust for the server, React for the screen, one repository.</p>
+<div class="actions" style="margin-top:26px"><a class="btn" href="https://github.com/skyctl-space/skyctl">SkyCtl on GitHub</a><a class="ghost" href="https://skyctl.space/skyctl/manual/project/architecture/">Architecture, in the manual</a></div></div></section>
+<section class="sec band" id="architecture"><div class="w"><h2>One engine, one model, two programs</h2>
+<div class="split"><div class="art pad"><svg class="il arch" viewBox="0 0 480 300" role="img" aria-label="Drawing: the camera and the mount connect to the engine. The engine fills a ring of frames in memory. The drive and the stacker both read that ring. The phone talks to the engine over Wi-Fi.">
+<rect class="f" x="14" y="40" width="100" height="46" rx="8"/><text class="t" x="64" y="68" text-anchor="middle">Camera</text>
+<rect class="f" x="14" y="136" width="100" height="46" rx="8"/><text class="t" x="64" y="164" text-anchor="middle">Mount</text>
+<rect class="f a" x="160" y="52" width="124" height="118" rx="12"/><text class="t" x="222" y="106" text-anchor="middle">Engine</text><text class="t s2" x="222" y="128" text-anchor="middle">owns both</text>
+<path d="M114 63H160M152 56l8 7-8 7"/><path d="M114 159H160M152 152l8 7-8 7M122 152l-8 7 8 7"/>
+<circle class="d" cx="358" cy="111" r="34"/><circle cx="358" cy="111" r="20"/><text class="t" x="358" y="116" text-anchor="middle">ring</text>
+<path d="M284 111H322M314 104l8 7-8 7"/>
+<rect class="f" x="412" y="30" width="56" height="44" rx="8"/><text class="t" x="440" y="57" text-anchor="middle">Drive</text>
+<rect class="f" x="396" y="176" width="72" height="44" rx="8"/><text class="t" x="432" y="203" text-anchor="middle">Stacker</text>
+<path d="M380 84L410 62M398 62h12v12"/><path d="M380 138L404 172M392 170l12 2 2-12"/>
+<rect class="f" x="198" y="214" width="48" height="78" rx="9"/><path d="M212 280H232"/><text class="t" x="256" y="258" text-anchor="start">Phone</text>
+<path class="a d" d="M222 170V214"/></svg></div><p class="body">The recorder and the stacker are separate programs that share a ring of frames in memory. The phone is a web page served by the box: it shows and asks, and the box carries on without it.</p></div>
+<ul class="tfacts"><li><h3>One engine owns the hardware</h3><p>A single thread holds the camera and the mount. An HTTP handler, the guider and the sequencer all send it commands, so two phones cannot fight over the mount and no device call runs without a deadline.</p><p class="src"><a href="https://skyctl.space/skyctl/manual/adr/0004-engine-actor-and-transport/">The decision</a></p></li><li><h3>One model of where the target is</h3><p>A smoothed centre, radius and drift. The outline, the prominence mask and the guider read the same estimate, so they cannot disagree. No second estimator feeds the screen.</p><p class="src"><a href="https://skyctl.space/skyctl/manual/reference/tracking-and-guiding/#one-model-of-where-the-sun-is">Tracking and guiding</a></p></li><li><h3>Nothing acts on a single measurement</h3><p>Light under trees can drop a hundredfold in seconds. Edge points are filtered with RANSAC, and a measurement that jumps is set aside until others agree with it.</p><p class="src"><a href="https://skyctl.space/skyctl/manual/adr/0008-solar-tracking-and-guiding/">The decision</a></p></li><li><h3>Raw frames through a shared ring</h3><p>Frames go into a ring in shared memory with a write-behind writer. The stacker, a separate process on its own cores, reads the same ring without a copy.</p><p class="src"><a href="https://skyctl.space/skyctl/manual/adr/0019-shared-frame-ring/">The decision</a></p></li><li><h3>A sequence is a plan on disk</h3><p>The recording plan is saved on the box before the first burst. After a camera drop, a crash or an update, the numbering continues. A Stop by you is never resumed.</p><p class="src"><a href="https://skyctl.space/skyctl/manual/adr/0034-persistent-sequences/">The decision</a></p></li><li><h3>The box never depends on the page</h3><p>Every press carries an idempotency key, and a held slew is a lease the page must renew. When the page goes quiet, the box stops the axis by itself.</p><p class="src"><a href="https://skyctl.space/skyctl/manual/adr/0057-the-box-never-depends-on-a-connected-client/">The decision</a></p></li></ul>
+<p class="more"><a class="lk" href="https://skyctl.space/skyctl/manual/adr/">Every design decision, written down</a></p></div></section>
+<section class="sec" id="api"><div class="w"><h2>An API with safety tags</h2><p>Everything the screen does is an HTTP call. The box serves an OpenAPI description of every operation, and each one carries a tag that says what it can do.</p>
+<pre class="cmd"><code>curl http://astropi.local:8080/api/status          # the whole state, as JSON
+curl http://astropi.local:8080/api/openapi.json    # every operation, with its safety tag</code></pre>
+<dl class="tags"><div><dt><code>read</code></dt><dd>Never changes anything.</dd></div><div><dt><code>debug</code></dt><dd>Read-only diagnostics.</dd></div><div><dt><code>settings</code></dt><dd>Changes a configuration that can be changed back, and interrupts nothing.</dd></div><div><dt><code>session</code></dt><dd>Starts, stops or interrupts something: a recording, tracking, a connection.</dd></div><div><dt><code>moves</code></dt><dd>Moves the mount or the focuser, syncs the mount, or switches the cooler.</dd></div><div><dt><code>destructive</code></dt><dd>Deletes files, or arms a power-off.</dd></div></dl>
+<div class="actions" style="margin-top:26px"><a class="ghost" href="https://skyctl.space/skyctl/manual/reference/api/">The API reference</a></div></div></section>
+<section class="sec band" id="ai"><div class="w"><h2>AI-friendly, with the brakes on</h2><p>A small MCP server turns the API description into tools for an assistant: one tool per operation.</p>
+<ul class="points"><li><strong>It only looks, until you say otherwise.</strong> By default an assistant gets the <code>read</code> and <code>debug</code> tools. It can see everything and change nothing. Ask it why the recording stopped.</li><li><strong>You open the rest on purpose.</strong> Settings, the session, the mount and deleting are each allowed by name. A tool that is not offered cannot be called, and anything that acts needs the box’s password.</li><li><strong>The box still refuses what is unsafe.</strong> Its own rules apply to every caller: nothing moves the focuser, the wheel or the rotator under a recording.</li></ul>
+<pre class="cmd"><code>python3 scripts/skyctl-mcp.py --url http://astropi.local:8080                 # read and debug only
+python3 scripts/skyctl-mcp.py --url http://astropi.local:8080 --allow settings</code></pre>
+<div class="actions" style="margin-top:22px"><a class="ghost" href="https://skyctl.space/skyctl/manual/reference/agents/">Agents, in the manual</a></div></div></section>
+<section class="sec" id="simulators"><div class="w"><h2>Run it on your laptop</h2><p>Every device has a simulator: a Sun, a Moon, a planet, a cooled colour camera, a mount, a focuser, a filter wheel, a rotator and a flat cover.</p>
+<pre class="cmd"><code>git clone https://github.com/skyctl-space/skyctl &amp;&amp; cd skyctl
+cd web &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..
+cargo run --release -p skyctl-server        # http://localhost:8080</code></pre>
+<p class="body">Open the simulated camera, connect the simulator mount and start tracking. Then try the eclipse rehearsal: a simulated Moon crosses the simulated Sun through the real tracker and guider.</p>
+<div class="actions" style="margin-top:22px"><a class="ghost" href="https://skyctl.space/skyctl/manual/project/development/">Development guide</a></div></div></section>
+<section class="sec band" id="hardware"><div class="w"><h2>Own something we have not tried?</h2><p>Your mount or camera can make SkyCtl better. The checklist says what still needs a real device, and how to check it.</p>
+<div class="actions" style="margin-top:22px"><a class="btn" href="https://skyctl.space/skyctl/manual/project/hardware-checklist/">The hardware checklist</a><a class="ghost" href="https://github.com/skyctl-space/skyctl/issues">Open an issue</a></div></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="fgrid">
+<div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Open-source automation for astrophotography.</p></div>
+<nav aria-label="Modes (footer)"><h2>Modes</h2><ul><li><a href="/solar/">Sun</a></li><li><a href="/moon/">Moon</a></li><li><a href="/planetary/">Planets</a></li><li><a href="/deep-sky/">Deep sky (coming)</a></li></ul></nav>
+<nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.space/skyctl/manual/">The manual</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="/tinkerers/">For tinkerers</a></li><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues">Report a problem</a></li><li><a href="/404.html">Moving from RustFlare</a></li></ul></nav></div>
+<div class="fine">
+<p>SkyCtl is free, open-source software under the <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/LICENSE">MIT licence</a>.</p>
+<p>Some features have so far run only on the simulators that come with SkyCtl; <a class="lk" href="https://skyctl.space/skyctl/manual/project/hardware-checklist/">the manual’s checklist</a> says what has been tried on real equipment.</p>
+<p>It ships with camera libraries from ZWO, Player One, ToupTek (libtoupcam, © ToupTek) and QHY (libqhyccd, © QHYCCD), and builds on ideas and code from Vidoxide. The <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/NOTICE.md">notices</a> have the details. Product names belong to their makers, who do not endorse SkyCtl. The fonts on this site are used under the <a class="lk" href="/fonts/OFL.txt">SIL Open Font Licence</a>.</p>
+<p>The app speaks English, Spanish and French. The Spanish and French are machine translations, and <a class="lk" href="https://github.com/skyctl-space/skyctl/issues">corrections are welcome</a>. This site and the manual are in English.</p></div>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
