@@ -306,3 +306,27 @@ figure.round.small svg{display:block;width:100%;height:auto;border-radius:50%}
 @media (min-width:800px){.frows li{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}}
 .fgroup .more{margin-top:14px;font-size:.95rem;color:var(--mu)}
 [hidden]{display:none!important}
+
+/* ---- 2026-12-15: the home hero shows the app at work ---- */
+.hero2{padding:36px 0 8px}
+.hero2g{display:grid;gap:28px}
+.hero2 .tx{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hero2 .shot{margin:0 -20px}
+.hero2 .frame{background:#000;border-block:1px solid var(--cl)}
+.hero2 .frame img{display:block;width:100%;height:auto}
+.hero2 .shot .cap{padding:10px 20px 0}
+.hero2 .wf{margin-top:22px}
+@media (min-width:900px){
+  .hero2{padding:64px 0 24px}
+  .hero2g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+  .hero2 .shot{margin:0}
+  .hero2 .frame{aspect-ratio:2360/1408;border:1px solid var(--cl);border-radius:12px;overflow:hidden}
+  .hero2 .shot .cap{padding:12px 0 0}
+  .hero2 h1{font-size:clamp(2.1rem,4vw,3.2rem)}
+}
+
+/* the Prominence view, under the one-screen section */
+.prom{margin:48px 0 0;max-width:720px}
+.prom img{display:block;width:100%;height:auto;border:1px solid var(--cl);border-radius:10px}
+.prom .cap{margin-top:12px;max-width:42em}
+.prom .cap strong{color:var(--ink)}

@@ -20,12 +20,13 @@
 <meta property="og:image" content="https://skyctl.space/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SkyCtl: automate your astrophotography. Open source; run it from a phone, script it, or let an AI help. Next to a close view of the Sun in hydrogen-alpha.">
+<meta property="og:image:alt" content="SkyCtl: automate your astrophotography. Open source; run it from a phone, script it, or let an AI help. Next to a screenshot of the app guiding on the Sun.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Install SkyCtl on a Raspberry Pi or a Linux computer">
 <meta name="twitter:description" content="Install SkyCtl with three commands on a Raspberry Pi or a small Linux computer, then open it on your phone.">
 <meta name="twitter:image" content="https://skyctl.space/og-image.jpg">
 <link rel="stylesheet" href="/site.css">
+
 
 </head>
 <body class="t-dark">
@@ -43,7 +44,7 @@ sudo apt update &amp;&amp; sudo apt full-upgrade -y</code></pre></div></li>
 <li><div><h3>Install SkyCtl</h3><pre class="cmd"><code>curl -fsSL https://skyctl.space/skyctl/skyctl.gpg | sudo tee /usr/share/keyrings/skyctl-archive-keyring.gpg &gt;/dev/null
 echo "deb [signed-by=/usr/share/keyrings/skyctl-archive-keyring.gpg arch=$(dpkg --print-architecture)] https://skyctl.space/skyctl stable main" | sudo tee /etc/apt/sources.list.d/skyctl.list
 sudo apt update &amp;&amp; sudo apt install skyctl</code></pre><p>Updating later is the last line again.</p></div></li>
-<li><div><h3>Open it on your phone</h3><p>On the same Wi-Fi, open <code class="ic">http://astropi.local:8080/</code> (your own name in place of astropi). No camera plugged in yet? Choose the simulated solar camera in the Camera tab and look around.</p><p>SkyCtl starts without a password. Set one in Settings before you use it on a network that is not yours.</p></div></li>
+<li><div><h3>Open it on your phone</h3><p>On the same Wi-Fi, open <code class="ic">http://astropi.local/</code> (your own name in place of astropi; if that does not open, add :8080). The first time, a short setup sheet asks you to name the box, check the time and say where you are. No camera plugged in yet? Choose the simulated solar camera in the Camera tab and look around.</p><p>SkyCtl starts without a password. Set one in Settings before you use it on a network that is not yours.</p></div></li>
 </ol></div>
 <div id="linux" data-panel="linux">
 <h2 class="ph2">On a Linux computer</h2>
@@ -54,7 +55,7 @@ sudo apt install avahi-daemon bluez</code></pre></div></li>
 <li><div><h3>Install SkyCtl</h3><pre class="cmd"><code>curl -fsSL https://skyctl.space/skyctl/skyctl.gpg | sudo tee /usr/share/keyrings/skyctl-archive-keyring.gpg &gt;/dev/null
 echo "deb [signed-by=/usr/share/keyrings/skyctl-archive-keyring.gpg arch=$(dpkg --print-architecture)] https://skyctl.space/skyctl stable main" | sudo tee /etc/apt/sources.list.d/skyctl.list
 sudo apt update &amp;&amp; sudo apt install skyctl</code></pre><p>Updating later is the last line again.</p></div></li>
-<li><div><h3>Open it on your phone</h3><p>On the same Wi-Fi, open <code class="ic">http://astropi.local:8080/</code> (your own name in place of astropi). No camera plugged in yet? Choose the simulated solar camera in the Camera tab and look around.</p><p>SkyCtl starts without a password. Set one in Settings before you use it on a network that is not yours.</p></div></li>
+<li><div><h3>Open it on your phone</h3><p>On the same Wi-Fi, open <code class="ic">http://astropi.local/</code> (your own name in place of astropi; if that does not open, add :8080). The first time, a short setup sheet asks you to name the box, check the time and say where you are. No camera plugged in yet? Choose the simulated solar camera in the Camera tab and look around.</p><p>SkyCtl starts without a password. Set one in Settings before you use it on a network that is not yours.</p></div></li>
 </ol></div>
 <p class="more">Want the long version with the drive, the field hotspot and troubleshooting? <a class="lk" href="https://skyctl.space/skyctl/manual/guide/install/">The installation guide</a> has it, and <a class="lk" href="https://skyctl.space/skyctl/manual/guide/getting-started/">Getting started</a> walks through a first session. Coming from RustFlare? <a class="lk" href="/404.html">Read the move notes</a>.</p></div></section>
 <section class="sec band" id="try"><div class="w"><h2>Try it without hardware</h2><p>An installed SkyCtl always lists a simulated camera and a simulated mount, so you can learn the screen indoors. To run it from the source on any computer:</p>
