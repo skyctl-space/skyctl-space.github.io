@@ -16,15 +16,15 @@
 <meta property="og:site_name" content="SkyCtl">
 <meta property="og:title" content="RustFlare is now SkyCtl">
 <meta property="og:description" content="RustFlare has a new name, SkyCtl, and a new home. How to move your Raspberry Pi or Linux computer in one go, and how to go back.">
-<meta property="og:url" content="https://skyctl.space/404.html">
-<meta property="og:image" content="https://skyctl.space/og-image.jpg">
+<meta property="og:url" content="https://skyctl.app/404.html">
+<meta property="og:image" content="https://skyctl.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SkyCtl: automate your astrophotography. Open source; run it from a phone, script it, or let an AI help. Next to a screenshot of the app guiding on the Sun.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RustFlare is now SkyCtl">
 <meta name="twitter:description" content="RustFlare has a new name, SkyCtl, and a new home. How to move your Raspberry Pi or Linux computer in one go, and how to go back.">
-<meta name="twitter:image" content="https://skyctl.space/og-image.jpg">
+<meta name="twitter:image" content="https://skyctl.app/og-image.jpg">
 <link rel="stylesheet" href="/site.css">
 
 
@@ -35,33 +35,21 @@
 <main id="main">
 <section class="sec"><div class="w" style="max-width:860px"><h1>RustFlare is now SkyCtl</h1>
 <p class="lead" style="margin-top:20px">You followed an old address, or this page does not exist. The program is the same; it has a new name and a new home: <a class="lk" href="https://github.com/skyctl-space/skyctl">github.com/skyctl-space/skyctl</a>. Your settings, guiding calibration, pointing offset, calibration masters and recordings are kept, and nothing on your capture drive is moved or renamed (it keeps its <code>rustflare</code> folder).</p>
-<h2 style="margin-top:48px;font-size:1.9rem">If your Pi or computer still uses the old apt line</h2>
-<p class="mu" style="margin-top:10px">Do this once, when no recording is running. Version 0.25.0 is the first under the new name.</p>
-<pre class="cmd"><code>sudo systemctl stop rustflare rustflare-stack            # stop the old service
-sudo cp -a /etc/default/rustflare /root/rustflare.default.bak 2&gt;/dev/null; sudo tar czf /root/rustflare-state.tgz --exclude=rustflare/captures -C /var/lib rustflare   # a backup of the settings (not the recordings)
-curl -fsSL https://skyctl.space/skyctl/skyctl.gpg | sudo tee /usr/share/keyrings/skyctl-archive-keyring.gpg &gt;/dev/null
-echo "deb [signed-by=/usr/share/keyrings/skyctl-archive-keyring.gpg arch=$(dpkg --print-architecture)] https://skyctl.space/skyctl stable main" | sudo tee /etc/apt/sources.list.d/skyctl.list
-sudo rm -f /etc/apt/sources.list.d/rustflare.list
-sudo apt update &amp;&amp; sudo apt install skyctl</code></pre>
-<p>Then check <code class="ic">systemctl is-active skyctl</code> (it says <code>active</code>) and open the same address as before, <code class="ic">http://&lt;your-pi&gt;.local:8080</code>. The status bar shows the new version, and your drive, site and calibration are there. The commands are now <code class="ic">skyctl-diag</code>, <code class="ic">skyctl-user</code>, <code class="ic">skyctl-hotspot</code> and so on (the old names still work for a while). Your <code>/etc/default/rustflare</code> was copied to <code>/etc/default/skyctl</code>; settings now start with <code>SKYCTL_</code>, and the old <code>RUSTFLARE_</code> names still work until version 0.27. If you had a password, the browser asks for it once more (the login name changed from RustFlare to SkyCtl). On an iPhone, delete the Home Screen icon and add it again to see the new name.</p>
-<h2 style="margin-top:48px;font-size:1.9rem">Something wrong? Go back.</h2>
-<pre class="cmd"><code>sudo systemctl stop skyctl skyctl-stack
-sudo apt remove skyctl
-sudo rm /var/lib/rustflare &amp;&amp; sudo mv /var/lib/skyctl /var/lib/rustflare     # only if /var/lib/rustflare is a link
-sudo usermod -l rustflare -d /var/lib/rustflare skyctl &amp;&amp; sudo groupmod -n rustflare skyctl   # only if the account was renamed
-sudo apt install --allow-downgrades rustflare=0.24.0-1</code></pre>
-<p>Tell us what you saw: <code class="ic">sudo skyctl-diag</code> (or <code class="ic">sudo rustflare-diag</code> after going back) makes one file to send. The rollback steps are also in <a class="lk" href="https://skyctl.space/skyctl/manual/guide/updating/">the manual’s update page</a>.</p>
-<div class="actions" style="margin-top:32px"><a class="btn" href="/">Go to SkyCtl</a><a class="ghost" href="https://skyctl.space/skyctl/manual/guide/updating/">Read the move notes</a><a class="ghost" href="https://skyctl.space/skyctl/manual/">New manual</a></div>
+<h2 style="margin-top:48px;font-size:1.9rem">If your Pi or computer still has RustFlare 0.24 or older</h2>
+<p class="mu" style="margin-top:10px">Do this once, when no recording is running. Version 0.27 and later cannot be installed over RustFlare 0.24 or older (the package says so and changes nothing): go through version 0.26 first. On the <a class="lk" href="https://github.com/skyctl-space/skyctl/releases/tag/v0.26.0">0.26.0 release page</a> download <code class="ic">skyctl_0.26.0-1_&lt;arch&gt;.deb</code> (arm64 or amd64) <strong>and</strong> <code class="ic">rustflare_0.25.0-1_all.deb</code>, and install the two in one call:</p>
+<pre class="cmd"><code>sudo apt install ./skyctl_0.26.0-1_$(dpkg --print-architecture).deb ./rustflare_0.25.0-1_all.deb</code></pre>
+<p>Then check <code class="ic">systemctl is-active skyctl</code> (it says <code>active</code>) and open the same address as before, <code class="ic">http://&lt;your-pi&gt;.local:8080</code>. The status bar shows the new version, and your drive, site and calibration are there; your settings, calibrations and recordings are kept, and a capture drive keeps its <code>rustflare</code> folder. Then update to the current version as usual with the signed apt repository: the lines are on <a class="lk" href="/install/">the Install page</a>. Both steps, and what version 0.27 removed, are in <a class="lk" href="https://skyctl.app/skyctl/manual/guide/updating/">the manual&rsquo;s update page</a>.</p>
+<div class="actions" style="margin-top:32px"><a class="btn" href="/">Go to SkyCtl</a><a class="ghost" href="https://skyctl.app/skyctl/manual/guide/updating/">Read the move notes</a><a class="ghost" href="https://skyctl.app/skyctl/manual/">New manual</a></div>
 <p class="mu" style="margin-top:28px">Old GitHub links to the repository redirect by themselves. This page stands in for the old manual and apt addresses, which GitHub does not redirect.</p></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="fgrid">
 <div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Open-source automation for astrophotography.</p></div>
 <nav aria-label="Modes (footer)"><h2>Modes</h2><ul><li><a href="/solar/">Sun</a></li><li><a href="/moon/">Moon</a></li><li><a href="/planetary/">Planets</a></li><li><a href="/deep-sky/">Deep sky (coming)</a></li></ul></nav>
-<nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/#sky">Sky map</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.space/skyctl/manual/">The manual</a></li></ul></nav>
+<nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/#sky">Sky map</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.app/skyctl/manual/">The manual</a></li></ul></nav>
 <nav aria-label="Project"><h2>Project</h2><ul><li><a href="/tinkerers/">For tinkerers</a></li><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues">Report a problem</a></li><li><a href="/404.html">Moving from RustFlare</a></li></ul></nav></div>
 <div class="fine">
 <p>SkyCtl is free, open-source software under the <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/LICENSE">MIT licence</a>.</p>
-<p>Some features have so far run only on the simulators that come with SkyCtl; <a class="lk" href="https://skyctl.space/skyctl/manual/project/hardware-checklist/">the manual’s checklist</a> says what has been tried on real equipment.</p>
+<p>Some features have so far run only on the simulators that come with SkyCtl; <a class="lk" href="https://skyctl.app/skyctl/manual/project/hardware-checklist/">the manual’s checklist</a> says what has been tried on real equipment.</p>
 <p>It ships with camera libraries from ZWO, Player One, ToupTek (libtoupcam, © ToupTek) and QHY (libqhyccd, © QHYCCD), and builds on ideas and code from Vidoxide. The <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/NOTICE.md">notices</a> have the details. Product names belong to their makers, who do not endorse SkyCtl. The fonts on this site are used under the <a class="lk" href="/fonts/OFL.txt">SIL Open Font Licence</a>.</p>
 <p>The app speaks English, Spanish and French. The Spanish and French are machine translations, and <a class="lk" href="https://github.com/skyctl-space/skyctl/issues">corrections are welcome</a>. This site and the manual are in English.</p></div>
 </div></footer>
