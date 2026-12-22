@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skyctl.space/sitemap.xml
+Sitemap: https://skyctl.app/sitemap.xml
