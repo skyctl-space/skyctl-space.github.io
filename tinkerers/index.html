@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkyCtl for tinkerers: the API, the MCP server and the architecture</title>
-<meta name="description" content="SkyCtl is MIT licensed, documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
+<meta name="description" content="SkyCtl is MIT licensed (the vendor libraries and sky data keep their own licences), documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E0C0B">
 <link rel="canonical" href="https://skyctl.app/tinkerers/">
@@ -15,15 +15,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SkyCtl">
 <meta property="og:title" content="SkyCtl for tinkerers: the API, the MCP server and the architecture">
-<meta property="og:description" content="SkyCtl is MIT licensed, documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
+<meta property="og:description" content="SkyCtl is MIT licensed (the vendor libraries and sky data keep their own licences), documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
 <meta property="og:url" content="https://skyctl.app/tinkerers/">
 <meta property="og:image" content="https://skyctl.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SkyCtl: automate your astrophotography. Open source; run it from a phone, script it, or let an AI help. Next to a screenshot of the app guiding on the Sun.">
+<meta property="og:image:alt" content="SkyCtl: open-source automation for astrophotography. Next to a screenshot of the app guiding on the Sun.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkyCtl for tinkerers: the API, the MCP server and the architecture">
-<meta name="twitter:description" content="SkyCtl is MIT licensed, documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
+<meta name="twitter:description" content="SkyCtl is MIT licensed (the vendor libraries and sky data keep their own licences), documented and scriptable: an HTTP API with a safety tag on every operation, an MCP server that is read-only by default, and simulators for every device.">
 <meta name="twitter:image" content="https://skyctl.app/og-image.jpg">
 <link rel="stylesheet" href="/site.css">
 
@@ -31,7 +31,7 @@
 </head>
 <body class="t-dark">
 <a class="skip" href="#main">Skip to the content</a>
-<header class="hd"><div class="w"><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="28" height="28" alt=""><span>SkyCtl</span></a><nav class="modes" aria-label="Modes"><a class="chip" href="/solar/">Sun</a><a class="chip" href="/moon/">Moon</a><a class="chip" href="/planetary/">Planets</a><a class="chip" href="/deep-sky/">Deep sky<small>soon</small></a></nav><nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/#sky">Sky map</a><a href="/tinkerers/" aria-current="page">For tinkerers</a></nav><a class="btn inst" href="/install/">Install</a></div></header>
+<header class="hd"><div class="w"><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="28" height="28" alt=""><span>SkyCtl</span></a><nav class="modes" aria-label="Modes"><a class="chip" href="/solar/">Sun</a><a class="chip" href="/moon/">Moon</a><a class="chip" href="/planetary/">Planets</a><a class="chip" href="/deep-sky/">Deep sky</a></nav><nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/#sky">Sky map</a><a href="/tinkerers/" aria-current="page">For tinkerers</a><a href="/contact/">Contact</a></nav><a class="btn inst" href="/install/">Install</a></div></header>
 <main id="main">
 <section class="sec"><div class="w"><h1>For people who open the bonnet</h1><p class="lead" style="margin-top:20px">SkyCtl is open, documented and scriptable, and you can run all of it without a telescope. MIT licensed. Rust for the server, React for the screen, one repository.</p>
 <div class="actions" style="margin-top:26px"><a class="btn" href="https://github.com/skyctl-space/skyctl">SkyCtl on GitHub</a><a class="ghost" href="https://skyctl.app/skyctl/manual/project/architecture/">Architecture, in the manual</a></div></div></section>
@@ -70,14 +70,14 @@ cargo run --release -p skyctl-server        # http://localhost:8080</code></pre>
 <div class="actions" style="margin-top:22px"><a class="btn" href="https://skyctl.app/skyctl/manual/project/hardware-checklist/">The hardware checklist</a><a class="ghost" href="https://github.com/skyctl-space/skyctl/issues">Open an issue</a></div></div></section>
 </main>
 <footer class="ft"><div class="w"><div class="fgrid">
-<div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Open-source automation for astrophotography.</p></div>
-<nav aria-label="Modes (footer)"><h2>Modes</h2><ul><li><a href="/solar/">Sun</a></li><li><a href="/moon/">Moon</a></li><li><a href="/planetary/">Planets</a></li><li><a href="/deep-sky/">Deep sky (coming)</a></li></ul></nav>
+<div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Open-source software for imaging the Sun, the deep sky, the Moon and the planets.</p></div>
+<nav aria-label="Modes (footer)"><h2>Modes</h2><ul><li><a href="/solar/">Sun</a></li><li><a href="/moon/">Moon</a></li><li><a href="/planetary/">Planets</a></li><li><a href="/deep-sky/">Deep sky (preview)</a></li></ul></nav>
 <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/#sky">Sky map</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.app/skyctl/manual/">The manual</a></li></ul></nav>
-<nav aria-label="Project"><h2>Project</h2><ul><li><a href="/tinkerers/">For tinkerers</a></li><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues">Report a problem</a></li><li><a href="/404.html">Moving from RustFlare</a></li></ul></nav></div>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="/tinkerers/">For tinkerers</a></li><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/releases">Release notes</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues/new/choose">Report a problem</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/sponsors/skyctl-space">Sponsor on GitHub</a></li></ul></nav></div>
 <div class="fine">
-<p>SkyCtl is free, open-source software under the <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/LICENSE">MIT licence</a>.</p>
+<p>SkyCtl is MIT licensed (<a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/docs/adr/0086-the-whole-project-is-mit.md">the decision</a>, <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/LICENSE">the licence</a>). The camera libraries and the sky data that come with it keep their own licences: see the <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/NOTICE.md">notices</a>.</p>
 <p>Some features have so far run only on the simulators that come with SkyCtl; <a class="lk" href="https://skyctl.app/skyctl/manual/project/hardware-checklist/">the manual’s checklist</a> says what has been tried on real equipment.</p>
-<p>It ships with camera libraries from ZWO, Player One, ToupTek (libtoupcam, © ToupTek) and QHY (libqhyccd, © QHYCCD), and builds on ideas and code from Vidoxide. The <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/NOTICE.md">notices</a> have the details. Product names belong to their makers, who do not endorse SkyCtl. The fonts on this site are used under the <a class="lk" href="/fonts/OFL.txt">SIL Open Font Licence</a>.</p>
+<p>It ships with camera libraries from ZWO, Player One, ToupTek (libtoupcam, © ToupTek) and QHY (libqhyccd, © QHYCCD), and builds on ideas and code from Vidoxide. The notices have the details. Product names belong to their makers, who do not endorse SkyCtl. The fonts on this site are used under the <a class="lk" href="/fonts/OFL.txt">SIL Open Font Licence</a>.</p>
 <p>The app speaks English, Spanish and French. The Spanish and French are machine translations, and <a class="lk" href="https://github.com/skyctl-space/skyctl/issues">corrections are welcome</a>. This site and the manual are in English.</p></div>
 </div></footer>
 <script src="/site.js" defer></script>

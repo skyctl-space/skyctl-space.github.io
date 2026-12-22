@@ -1,4 +1,32 @@
 /* Three small enhancements, no libraries: copy buttons on command blocks, the group chips of the feature list, and the Raspberry Pi / Linux tabs. */
+/* The contact form: POST the fields as multipart FormData, say what happened in the page. Without this script the form posts normally. */
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  var st = document.getElementById('contact-status'), btn = f.querySelector('button[type=submit]');
+  function say(text, cls) { st.textContent = text; st.className = 'cstat ' + cls; }
+  f.addEventListener('submit', function (e) {
+    if (!window.fetch || !window.FormData) return;
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    var fd = new FormData(f), hp = f.getAttribute('data-honeypot');
+    var topic = f.elements.topic; var label = topic.options[topic.selectedIndex].text;
+    fd.set(f.getAttribute('data-subject'), 'SkyCtl site: ' + label);
+    fd.set('topic_label', label);
+    fd.delete('redirect'); fd.delete('_next');
+    if (fd.get(hp)) { f.reset(); say('Thank you. Your message was sent.', 'ok'); return; } // a bot ticked the hidden box: pretend, send nothing
+    btn.disabled = true; say('Sending…', 'wait');
+    // multipart FormData, no Content-Type header of ours (the browser adds the boundary), as the service documents
+    fetch(f.action, { method: 'POST', body: fd })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success !== false, j: j }; }); })
+      .then(function (res) {
+        btn.disabled = false;
+        if (res.ok) { f.reset(); say('Thank you. Your message was sent.', 'ok'); }
+        else say('The message was not sent' + (res.j && res.j.message ? ': ' + res.j.message + '.' : '.') + ' Please try again later, or open a GitHub issue.', 'err');
+      })
+      .catch(function () { btn.disabled = false; say('The message was not sent: no connection to the form service. Please try again later, or open a GitHub issue.', 'err'); });
+  });
+})();
 (function () {
   document.querySelectorAll('pre.cmd').forEach(function (pre) {
     if (!navigator.clipboard) return;
