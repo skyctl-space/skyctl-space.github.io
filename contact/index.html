@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact SkyCtl</title>
+<meta name="description" content="Write to the SkyCtl maintainer. For bugs and feature requests, open a GitHub issue so others can help.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="canonical" href="https://skyctl.app/contact/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkyCtl">
+<meta property="og:title" content="Contact SkyCtl">
+<meta property="og:description" content="Write to the SkyCtl maintainer. For bugs and feature requests, open a GitHub issue so others can help.">
+<meta property="og:url" content="https://skyctl.app/contact/">
+<meta property="og:image" content="https://skyctl.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SkyCtl: open-source automation for astrophotography. Next to a screenshot of the app guiding on the Sun.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact SkyCtl">
+<meta name="twitter:description" content="Write to the SkyCtl maintainer. For bugs and feature requests, open a GitHub issue so others can help.">
+<meta name="twitter:image" content="https://skyctl.app/og-image.jpg">
+<link rel="stylesheet" href="/site.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'none'; object-src 'none'">
+
+</head>
+<body class="t-dark">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w"><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="28" height="28" alt=""><span>SkyCtl</span></a><nav class="modes" aria-label="Modes"><a class="chip" href="/solar/">Sun</a><a class="chip" href="/moon/">Moon</a><a class="chip" href="/planetary/">Planets</a><a class="chip" href="/deep-sky/">Deep sky</a></nav><nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/#sky">Sky map</a><a href="/tinkerers/">For tinkerers</a><a href="/contact/" aria-current="page">Contact</a></nav><a class="btn inst" href="/install/">Install</a></div></header>
+<main id="main">
+<section class="sec"><div class="w cw"><h1>Contact</h1><p class="lead" style="margin-top:20px">Want to reach us? Write here. For bugs and feature requests, please use GitHub instead: others can help, and the answer helps the next person.</p>
+<div class="actions" style="margin-top:22px"><a class="btn" href="https://github.com/skyctl-space/skyctl/issues/new/choose">Open a GitHub issue</a><a class="ghost" href="https://skyctl.app/skyctl/manual/">Read the manual</a></div>
+<h2 style="margin-top:48px;font-size:1.9rem">Send a message</h2>
+<form id="contact-form" class="cform" method="post" action="https://api.web3forms.com/submit" data-honeypot="botcheck" data-subject="subject">
+<input type="hidden" name="access_key" value="deb8165f-1c97-4249-9d7d-a511c3f42544">
+<input type="hidden" name="subject" value="Message from the SkyCtl site">
+<input type="hidden" name="redirect" value="https://skyctl.app/contact/sent/">
+<div class="fld"><label for="c-name">Your name <span class="opt">(optional)</span></label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+<div class="fld"><label for="c-email">Your email <span class="opt">(optional)</span></label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="c-email-h"><p id="c-email-h" class="hint">Without an email address we cannot answer you.</p></div>
+<div class="fld"><label for="c-topic">What is it about?</label><select id="c-topic" name="topic" aria-describedby="c-topic-h"><option value="question">A question</option><option value="hardware">Hardware that does not work</option><option value="press">Press or outreach</option><option value="other">Something else</option></select><p id="c-topic-h" class="hint">Hardware that does not work: please <a class="lk" href="https://github.com/skyctl-space/skyctl/issues/new/choose">open an issue on GitHub</a> first, so others with the same gear can help and see the answer.</p></div>
+<div class="fld"><label for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="7" required minlength="5" maxlength="3000" aria-describedby="c-msg-h"></textarea><p id="c-msg-h" class="hint">Up to 3000 characters.</p></div>
+<div class="hp" aria-hidden="true"><label for="c-hp">Leave this empty</label><input id="c-hp" name="botcheck" type="checkbox" tabindex="-1" value="1"></div>
+<div class="actions"><button class="btn" type="submit">Send the message</button></div>
+<div id="contact-status" class="cstat" role="status" aria-live="polite"></div>
+</form>
+<p class="aside">Your message is sent to the maintainer through a form service (api.web3forms.com). This site keeps nothing, sets no cookies and does no tracking. For bugs and feature requests please use <a class="lk" href="https://github.com/skyctl-space/skyctl/issues/new/choose">GitHub issues</a> so others can help.</p></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="fgrid">
+<div><a class="brand" href="/" aria-label="SkyCtl, home"><img src="/favicon.svg" width="26" height="26" alt=""><span>SkyCtl</span></a><p class="mu" style="margin-top:10px;font-size:.95rem;max-width:22em">Open-source software for imaging the Sun, the deep sky, the Moon and the planets.</p></div>
+<nav aria-label="Modes (footer)"><h2>Modes</h2><ul><li><a href="/solar/">Sun</a></li><li><a href="/moon/">Moon</a></li><li><a href="/planetary/">Planets</a></li><li><a href="/deep-sky/">Deep sky (preview)</a></li></ul></nav>
+<nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/#sky">Sky map</a></li><li><a href="/hardware/">What you need</a></li><li><a href="/install/">Install</a></li><li><a href="https://skyctl.app/skyctl/manual/">The manual</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="/tinkerers/">For tinkerers</a></li><li><a href="https://github.com/skyctl-space/skyctl">GitHub</a></li><li><a href="https://github.com/skyctl-space/skyctl/releases">Release notes</a></li><li><a href="https://github.com/skyctl-space/skyctl/issues/new/choose">Report a problem</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/sponsors/skyctl-space">Sponsor on GitHub</a></li></ul></nav></div>
+<div class="fine">
+<p>SkyCtl is MIT licensed (<a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/docs/adr/0086-the-whole-project-is-mit.md">the decision</a>, <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/LICENSE">the licence</a>). The camera libraries and the sky data that come with it keep their own licences: see the <a class="lk" href="https://github.com/skyctl-space/skyctl/blob/main/NOTICE.md">notices</a>.</p>
+<p>Some features have so far run only on the simulators that come with SkyCtl; <a class="lk" href="https://skyctl.app/skyctl/manual/project/hardware-checklist/">the manual’s checklist</a> says what has been tried on real equipment.</p>
+<p>It ships with camera libraries from ZWO, Player One, ToupTek (libtoupcam, © ToupTek) and QHY (libqhyccd, © QHYCCD), and builds on ideas and code from Vidoxide. The notices have the details. Product names belong to their makers, who do not endorse SkyCtl. The fonts on this site are used under the <a class="lk" href="/fonts/OFL.txt">SIL Open Font Licence</a>.</p>
+<p>The app speaks English, Spanish and French. The Spanish and French are machine translations, and <a class="lk" href="https://github.com/skyctl-space/skyctl/issues">corrections are welcome</a>. This site and the manual are in English.</p></div>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
